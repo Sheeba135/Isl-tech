@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 173 82% 32%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 53%;
+
+    --radius: 0.625rem;
+
+    /* SignLearn custom tokens */
+    --sl-surface: 0 0% 100%;
+    --sl-text-primary: 222 47% 11%;
+    --sl-text-secondary: 215 19% 35%;
+    --sl-pipeline-active: 217 91% 53%;
+    --sl-pipeline-complete: 173 82% 32%;
+    --sl-pipeline-pending: 215 16% 47%;
+    --sl-upload-border: 217 91% 53%;
+    --sl-upload-bg: 217 91% 97%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 217 91% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 91% 97%;
+    --sidebar-accent-foreground: 217 91% 53%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 217 91% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .sl-surface {
+    @apply bg-card rounded-xl border shadow-sm;
+  }
+  .sl-heading {
+    color: hsl(var(--sl-text-primary));
+    @apply font-bold tracking-tight;
+  }
+  .sl-subtext {
+    color: hsl(var(--sl-text-secondary));
+  }
+}
+
+/* Pipeline pulse animation */
+@keyframes pipeline-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.pipeline-active {
+  animation: pipeline-pulse 2s ease-in-out infinite;
+}
